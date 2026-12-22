@@ -7,49 +7,57 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f3ff;color:#1d2542;font:17px/1.55 "Malgun Gothic",sans-serif;word-break:keep-all}
-.workspace{max-width:1480px;margin:auto;padding:16px clamp(15px,3vw,48px)}
+.workspace{max-width:1480px;margin:auto;padding:10px clamp(15px,3vw,48px)}
 h1,h2,p{margin:0}
-h1{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.05em}
+h1{font-size:clamp(24px,2vw,30px);letter-spacing:-.05em}
 h2{font-size:1.13em}
-.intro{color:#374979;margin-top:3px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}.intro{color:#374979;margin-top:3px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}nav button{padding:5px 12px}
 button{font:inherit;color:inherit;font-weight:bold;background:#ffffff;border:1px solid #8a95b7;padding:8px 12px;border-radius:8px;cursor:pointer}
 button:hover{background:#dce9ff}button[aria-pressed=true]{background:#314582;color:#ffffff;border-color:#314582}
 button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #176d61;outline-offset:3px}
-.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:14px;align-items:stretch}
+.grid{display:grid;grid-template:"code terms goal" 1fr "code terms mine" 1fr/1.15fr 220px 1fr;gap:12px}
+.code{grid-area:code}.terms{grid-area:terms}.goal{grid-area:goal}.mine{grid-area:mine}
+.terms{padding:10px 14px;contain:size;overflow-y:auto}.terms dl{margin:6px 0 0}.terms dt{font:bold 15px/1.4 Consolas,"Malgun Gothic",monospace;color:#304583;overflow-wrap:anywhere}.terms dd{margin:0 0 7px;font-size:15px;line-height:1.4}.terms p{font-size:14px}
+.terms details{margin-top:8px;padding-top:8px;border-top:1px solid #c7cfe3}#extra dt{padding:3px 6px;border-radius:5px;background:#eef2ff}
+.goal{border:2px solid #176d61}.goal .bar{background:#e3f4ef}
 article{min-width:0;border:1px solid #c7cfe3;border-radius:12px;overflow:hidden;background:#ffffff;display:flex;flex-direction:column}
-article:first-child{background:#18233d;color:#f1f6ff}
-.bar{min-height:57px;padding:10px 15px;display:flex;justify-content:space-between;align-items:center;gap:9px;border-bottom:1px solid #a5b3d777;flex-wrap:wrap}
+article.code{background:#18233d;color:#f1f6ff}
+.bar{min-height:42px;padding:3px 14px;display:flex;justify-content:space-between;align-items:center;gap:9px;border-bottom:1px solid #a5b3d777;flex-wrap:wrap}
 .bar button{color:#1d2852;font-size:14px;padding:5px 10px}
 .editor-actions{display:flex;gap:7px;flex-wrap:wrap}
 #find-part{background:#dce9ff}
 #find-status:not(:empty){padding:6px 14px;background:#e5eeff;color:#1d2852;font-size:14px}
-textarea{width:100%;min-height:calc(14 * 1.5em + 30px);flex:1 0 auto;padding:13px 16px;border:0;background:transparent;color:#f1f6ff;font:clamp(16px,1.4vw,20px)/1.5 Consolas,"Malgun Gothic",monospace;tab-size:2;resize:vertical}
+textarea{width:100%;min-height:calc(14 * 1.5em + 30px);flex:1 0 auto;padding:13px 16px;border:0;background:transparent;color:#f1f6ff;font:clamp(16px,1.25vw,18px)/1.5 Consolas,"Malgun Gothic",monospace;tab-size:2;resize:vertical}
 textarea:focus-visible{outline-offset:-4px}
-iframe{width:100%;flex:1;border:0;min-height:390px;background:white}
+iframe{width:100%;flex:1;border:0;min-height:208px;background:white}
 #warning{background:#ffeece;color:#7b321a;padding:7px 14px;font-size:15px}
-.guide{margin:0 0 12px;padding:10px 16px;border-left:4px solid #4b65b3;background:#fcfdff}
-.guide .narrow{display:none}.guide p{margin-top:6px}.guide details{margin-top:8px}
+.guide{margin:0 0 8px;padding:6px 14px;border-left:4px solid #4b65b3;background:#fcfdff}
+.guide .narrow{display:none}.guide p{margin-top:2px}.guide details{margin-top:2px}
 summary{width:max-content;max-width:100%;cursor:pointer;color:#304583;font-weight:bold}
-@media(max-width:730px){.guide .narrow{display:block}.grid{grid-template-columns:1fr}textarea{min-height:290px}.workspace{padding-top:12px}nav{gap:4px;margin:13px 0}nav button{font-size:15px;padding:8px 4px}}
+@media(max-width:900px){.guide .narrow{display:block}iframe{min-height:260px}.grid{display:flex;flex-direction:column}.terms{contain:none}#terms{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}#terms dd{margin:0}textarea{min-height:290px}.workspace{padding-top:12px}nav{gap:4px;margin:13px 0}nav button{font-size:15px;padding:8px 4px}}
+.short{display:none;font-size:14px}@media(min-width:901px) and (max-height:760px){.short{display:inline}}
 </style>
 </head>
 <body>
 <main class="workspace">
-<header><h1>카페 주문 키오스크</h1><p class="intro">결과를 먼저 예상해 보세요. 새로고침하면 고친 내용이 사라져요.</p></header>
+<header><h1>카페 주문 키오스크</h1><p class="intro">완성 화면을 보고 내 화면을 맞춰 보세요. 똑같지 않아도 괜찮아요. 새로고침하면 고친 내용이 사라져요.</p></header>
 <nav aria-label="실습 언어">
 <button type="button" aria-pressed="true">1. HTML</button>
 <button type="button" aria-pressed="false">2. CSS</button>
 <button type="button" aria-pressed="false">3. JavaScript</button>
 </nav>
-<section class="guide" aria-labelledby="prompt"><h2 id="prompt"></h2><p id="activity"></p><p class="narrow">미리보기는 코드 아래에 있어요. 화면을 내려 확인해요.</p><details><summary>막힐 때 볼 힌트</summary><p id="help"></p></details></section>
+<section class="guide" aria-labelledby="prompt"><h2 id="prompt"></h2><p id="activity"></p><p class="narrow">내 화면은 코드 아래에 있어요. 화면을 내려 비교해요.</p><details><summary>막힐 때 볼 힌트</summary><p id="help"></p></details></section>
 <div class="grid">
-<article><div class="bar"><h2 id="editor-label">HTML 코드</h2><div class="editor-actions"><button id="find-part" type="button">제목 글자 찾기</button><button id="reset" type="button">이 코드 초기화</button></div></div>
+<article class="goal"><div class="bar"><h2>완성 화면</h2><span class="short">내 화면은 아래로 내리면 보여요 ↓</span></div>
+<iframe id="goal" title="완성 화면 예시" sandbox="allow-scripts"></iframe></article>
+<article class="terms"><h2>코드 뜻</h2><dl id="terms"></dl><p id="terms-note"></p><details><summary>다 했다면 더 해 보기</summary><p id="extra-note"></p><dl id="extra"></dl></details></article>
+<article class="code"><div class="bar"><h2 id="editor-label">HTML 코드</h2><div class="editor-actions"><button id="find-part" type="button">고칠 곳 찾기</button><button id="reset" type="button">이 코드 초기화</button></div></div>
 <p id="find-status" role="status"></p>
 <textarea aria-labelledby="editor-label" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></article>
-<article><div class="bar"><h2>미리보기</h2><button id="rerun" type="button">다시 실행</button></div>
+<article class="mine"><div class="bar"><h2>내 화면</h2><button id="rerun" type="button">다시 실행</button></div>
 <p id="warning" role="alert" hidden></p>
-<iframe title="카페 키오스크 화면" sandbox="allow-scripts"></iframe></article>
+<iframe id="preview" title="내 화면" sandbox="allow-scripts"></iframe></article>
 </div>
 </main>
 <script>
@@ -66,27 +74,21 @@ const stages = [
 <button id="addButton">아메리카노 담기</button>
 
 <p>담은 수량 <b id="countText">0잔</b></p>`,
-    prompt: "어느 글자가 화면에서 달라질까요?",
-    activity: "‘제목 글자 찾기’를 누르고 새 제목을 입력해요. 미리보기 제목이 바로 바뀌는지 확인해요.",
-    findLabel: "제목 글자 찾기",
+    toGoal: code => code.replace("카페 메뉴", "비트 카페").replace("<li>카페라테</li>", "<li>카페라테</li>\n  <li>녹차</li>"),
+    terms: [["h1", "가장 큰 제목"], ["ul", "목록 전체 묶음"], ["li", "목록 한 줄"], ["button", "누르는 버튼"], ["p", "글 한 문단"], ["b", "굵은 글자"], ["id", "JavaScript가 찾을 때 쓰는 이름표"]],
+    note: "<h1>은 시작, </h1>은 끝이에요.",
+    extraNote: "코드에 새 줄로 넣고 무엇이 달라지는지 보세요. 가격이나 내가 좋아하는 메뉴도 적어 봐요.",
+    extra: [["<h2>오늘의 추천</h2>", "h1보다 작은 제목"], ["<hr>", "가로줄 긋기"], ["<mark>인기</mark>", "형광펜 칠하기"], ["<small>얼음 많이</small>", "작은 글자"]],
+    prompt: "완성 화면과 다른 곳 두 군데를 찾아보세요.",
+    activity: "‘코드 뜻’을 보고 어디를 고칠지 정하고 코드를 바꿔요. < > 같은 기호는 그대로 두고 글자만 바꿔요. 화면이 이상해지면 ‘이 코드 초기화’를 눌러요.",
+    findLabel: "첫 번째 고칠 곳 찾기",
     focusPart: /<h1\b[^>]*>([^<\r\n]*)<\/h1>/di,
-    help: "<h1>과 </h1>은 그대로 두고 사이의 글자만 바꿔요. 메뉴를 늘리려면 <li> 한 줄을 복사해 붙여요. 버튼은 아직 눌러도 반응이 없어요. 3단계에서 연결해요. id는 JavaScript가 찾을 때 쓰는 이름표예요."
+    help: "제목은 <h1>과 </h1> 사이의 글자만 바꿔요. 메뉴는 <li> 한 줄을 통째로 복사해 아래에 붙이고 글자를 바꿔요. 버튼은 아직 눌러도 반응이 없어요. 3단계에서 연결해요."
   },
   {
     name: "CSS",
     code: `/* 제목 */
 h1 { color: navy; }
-
-/* 배경 */
-body { background: aliceblue; }
-
-/* 메뉴를 나란히 */
-ul { padding: 0; }
-li {
-  display: inline-block;
-  padding: 12px 30px;
-  background: white;
-}
 
 /* 버튼을 넓고 진하게 */
 button {
@@ -95,12 +97,29 @@ button {
   background: navy;
   color: white;
   border: none;
+  border-radius: 0px;
+}
+
+/* 배경 */
+body { background: aliceblue; }
+
+/* 메뉴를 나란히 */
+ul { padding: 0; }
+li {
+  display: inline-block;
+  padding: 12px 20px;
+  background: white;
 }`,
-    prompt: "제목 색을 바꾸면 메뉴 글자색도 바뀔까요?",
-    activity: "‘제목 색 찾기’를 누르고 darkgreen을 입력해요. 제목과 메뉴 중 어느 쪽이 바뀌는지 확인해요.",
-    findLabel: "제목 색 찾기",
+    toGoal: code => code.replaceAll("navy", "darkgreen").replace("border-radius: 0px", "border-radius: 12px"),
+    terms: [["h1 { }", "{ } 앞은 꾸밀 대상"], ["color", "글자색"], ["background", "배경색"], ["border-radius", "모서리 둥글기. 숫자가 클수록 둥글어요"], ["padding", "안쪽 여백. 숫자가 클수록 넓어요"], ["width", "너비. 100%는 꽉 채우기"]],
+    note: "색 이름: navy, darkgreen, tomato, orange, purple",
+    extraNote: "h1이나 button의 { } 안, 맨 마지막에 한 줄씩 넣어 보세요. 숫자와 색도 바꿔 봐요.",
+    extra: [["font-size: 40px;", "글자 크기"], ["letter-spacing: 4px;", "글자 사이 간격"], ["text-align: center;", "제목(h1)을 가운데로"], ["border: 3px dashed tomato;", "점선 테두리"]],
+    prompt: "완성 화면과 다른 곳 세 군데를 찾아보세요.",
+    activity: "‘코드 뜻’을 보고 어떤 값을 바꿀지 정해요. { } : ; 기호는 그대로 두고 값만 바꿔요. 화면이 이상해지면 ‘이 코드 초기화’를 눌러요.",
+    findLabel: "첫 번째 고칠 곳 찾기",
     focusPart: /h1\s*\{[^}]*?\bcolor:\s*([^;\s}]+)/d,
-    help: "h1은 꾸밀 대상, color는 바꿀 것, navy는 값이에요. 색 이름은 red, orange, purple도 쓸 수 있어요."
+    help: "제목의 color와 버튼의 background를 darkgreen으로 바꿔요. 버튼의 border-radius는 12px로 바꿔요. 숫자 뒤의 px는 지우지 마세요."
   },
   {
     name: "JavaScript",
@@ -117,16 +136,22 @@ addButton.addEventListener("click", () => {
   // 렌더링: 화면에 보여 줘요
   countText.textContent = count + "잔";
 });`,
-    prompt: "1을 2로 바꾸면 버튼을 한 번 눌렀을 때 몇 잔이 될까요?",
-    activity: "먼저 미리보기에서 ‘아메리카노 담기’를 두 번 눌러 봐요. 그다음 ‘더하는 숫자 찾기’를 누르고 2를 입력한 뒤 다시 담아 봐요.",
-    findLabel: "더하는 숫자 찾기",
+    toGoal: code => code.replace("count + 1", "count + 2"),
+    terms: [["click", "눌렀을 때"], ["count", "지금 수량"], ["=", "오른쪽 값을 왼쪽에 넣기"], ["textContent", "화면에 보이는 글자"], ["querySelector", "화면에서 찾아오기"], ["addEventListener", "어떤 일이 생기는지 기다리기"]],
+    note: "// 뒤의 글은 사람을 위한 설명이에요. 실행되지 않아요.",
+    extraNote: "비슷한 줄을 찾아 바꿔 보세요. 마지막 것은 }); 바로 윗줄에 새로 넣어요.",
+    extra: [["let count = 5;", "5부터 세기. 버튼을 눌러야 화면이 바뀌어요"], ["count = count - 1;", "누를 때마다 줄이기. 0보다 작아지면 어떨까요?"], ["count + \"잔 담았어요!\"", "보여 줄 말 바꾸기"], ["addButton.textContent = \"또 담기\";", "누른 뒤 버튼 글자 바꾸기"]],
+    prompt: "두 화면의 ‘아메리카노 담기’를 한 번씩 눌러 보세요. 무엇이 다른가요?",
+    activity: "‘코드 뜻’을 보고 한 군데를 바꿔, 내 화면도 완성 화면처럼 움직이게 해요. 기호는 그대로 두세요. 화면이 이상해지면 ‘이 코드 초기화’를 눌러요.",
+    findLabel: "고칠 곳 찾기",
     focusPart: /count\s*=\s*count\s*\+\s*(\d+)/d,
-    help: "숫자나 따옴표 안의 글자만 바꿔요. 코드를 고치면 수량은 0잔부터 다시 시작해요. 실제로는 세 코드를 각각 다른 파일에 적어요."
+    help: "수량에 얼마를 더하는지 적힌 숫자를 찾아 바꿔요. 코드를 고치면 수량은 0잔부터 다시 시작해요. 실제로는 세 코드를 각각 다른 파일에 적어요."
   }
 ];
 
 const editor = document.querySelector("textarea");
-const preview = document.querySelector("iframe");
+const preview = document.querySelector("#preview");
+const goal = document.querySelector("#goal");
 const buttons = [...document.querySelectorAll("nav button")];
 const warning = document.querySelector("#warning");
 const findPart = document.querySelector("#find-part");
@@ -135,22 +160,41 @@ const drafts = stages.map(stage => stage.code);
 let selected = 0;
 let renderId = 0;
 
+function show(frame, html, css, script) {
+  frame.srcdoc = `<!doctype html><html lang="ko"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+    <style>body { margin: 6px 14px; font: 13px/1.4 "Malgun Gothic", sans-serif; }
+      @media (max-width: 420px) { body { font-size: 15px; } }
+      button { font: inherit; } ${css}</style></head>
+    <body>${html}<script>${script}<\/script></body></html>`;
+}
+
 function render() {
   warning.hidden = true;
   const currentId = ++renderId;
-  const css = selected >= 1 ? drafts[1] : "";
   const script = selected === 2
     ? `window.addEventListener("error", event => {
         parent.postMessage({ renderId: ${currentId}, error: event.message }, "*");
       });
       <\/script><script>${drafts[2]}`
     : "";
-  preview.srcdoc = `<!doctype html><html lang="ko"><head><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
-    <style>body { margin: 20px; font: 17px/1.45 "Malgun Gothic", sans-serif; }
-      button { font: inherit; } ${css}</style></head>
-    <body data-render="${currentId}">${drafts[0]}<script>${script}<\/script></body></html>`;
+  show(preview, drafts[0], selected >= 1 ? drafts[1] : "", script);
+}
+
+// 앞 단계는 교육생이 고친 코드를 그대로 써서, 지금 단계의 차이만 보이게 한다
+function renderGoal() {
+  const codes = [drafts[0], selected >= 1 ? drafts[1] : "", ""];
+  codes[selected] = stages[selected].toGoal(stages[selected].code);
+  show(goal, ...codes);
+}
+
+function fillList(selector, pairs) {
+  document.querySelector(selector).replaceChildren(...pairs.flatMap(pair => ["dt", "dd"].map((tag, i) => {
+    const item = document.createElement(tag);
+    item.textContent = pair[i];
+    return item;
+  })));
 }
 
 function select(index) {
@@ -161,11 +205,16 @@ function select(index) {
   document.querySelector("#prompt").textContent = stage.prompt;
   document.querySelector("#activity").textContent = stage.activity;
   document.querySelector("#help").textContent = stage.help;
+  fillList("#terms", stage.terms);
+  fillList("#extra", stage.extra);
+  document.querySelector("#extra-note").textContent = stage.extraNote;
+  document.querySelector("#terms-note").textContent = stage.note;
   findPart.textContent = stage.findLabel;
   findStatus.textContent = "";
-  document.querySelector("details").open = false;
+  document.querySelectorAll("details").forEach(details => { details.open = false; });
   editor.value = drafts[index];
   editor.scrollTop = 0;
+  renderGoal();
   render();
 }
 
@@ -173,11 +222,16 @@ window.addEventListener("message", event => {
   if (event.source !== preview.contentWindow || event.data?.renderId !== renderId || typeof event.data.error !== "string") return;
   const hint = event.data.error.includes("null")
     ? "버튼이나 수량 자리를 찾지 못했어요. ‘이 코드 초기화’를 누르고, 그래도 안 되면 1. HTML 코드도 초기화해 보세요."
-    : "코드가 멈췄어요. 따옴표나 괄호가 빠졌는지 보고, 모르겠으면 ‘이 코드 초기화’를 눌러요.";
+    : "코드가 멈췄어요. 따옴표나 괄호가 빠졌는지, 철자가 맞는지 보고, 모르겠으면 ‘이 코드 초기화’를 눌러요.";
   warning.textContent = hint + " (" + event.data.error.slice(0, 180) + ")";
   warning.hidden = false;
 });
 buttons.forEach((button, index) => button.addEventListener("click", () => select(index)));
+document.querySelector(".terms details").addEventListener("toggle", event => {
+  if (!event.target.open) return;
+  const panel = document.querySelector(".terms");
+  panel.scrollTop += event.target.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+});
 editor.addEventListener("input", () => {
   drafts[selected] = editor.value;
   findStatus.textContent = "";
