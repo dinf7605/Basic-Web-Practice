@@ -115,11 +115,11 @@ li {
     note: "색 이름: navy, darkgreen, tomato, orange, purple",
     extraNote: "h1이나 button의 { } 안, 맨 마지막에 한 줄씩 넣어 보세요. 숫자와 색도 바꿔 봐요.",
     extra: [["font-size: 40px;", "글자 크기"], ["letter-spacing: 4px;", "글자 사이 간격"], ["text-align: center;", "제목(h1)을 가운데로"], ["border: 3px dashed tomato;", "점선 테두리"]],
-    prompt: "완성 화면과 다른 곳 세 군데를 찾아보세요.",
+    prompt: "완성 화면과 색, 모양이 다른 곳 세 군데를 찾아보세요.",
     activity: "‘코드 뜻’을 보고 어떤 값을 바꿀지 정해요. { } : ; 기호는 그대로 두고 값만 바꿔요. 화면이 이상해지면 ‘이 코드 초기화’를 눌러요.",
     findLabel: "첫 번째 고칠 곳 찾기",
     focusPart: /h1\s*\{[^}]*?\bcolor:\s*([^;\s}]+)/d,
-    help: "제목의 color와 버튼의 background를 darkgreen으로 바꿔요. 버튼의 border-radius는 12px로 바꿔요. 숫자 뒤의 px는 지우지 마세요."
+    help: "제목의 color와 버튼의 background를 darkgreen으로 바꿔요. 버튼의 border-radius는 12px로 바꿔요. 숫자 뒤의 px는 지우지 마세요. 제목이나 메뉴 글자가 다르면 1. HTML에서 마저 고쳐요."
   },
   {
     name: "JavaScript",
@@ -145,7 +145,7 @@ addButton.addEventListener("click", () => {
     activity: "‘코드 뜻’을 보고 한 군데를 바꿔, 내 화면도 완성 화면처럼 움직이게 해요. 기호는 그대로 두세요. 화면이 이상해지면 ‘이 코드 초기화’를 눌러요.",
     findLabel: "고칠 곳 찾기",
     focusPart: /count\s*=\s*count\s*\+\s*(\d+)/d,
-    help: "수량에 얼마를 더하는지 적힌 숫자를 찾아 바꿔요. 코드를 고치면 수량은 0잔부터 다시 시작해요. 실제로는 세 코드를 각각 다른 파일에 적어요."
+    help: "수량에 얼마를 더하는지 적힌 숫자를 찾아 바꿔요. 글자나 색이 다르면 1. HTML, 2. CSS에서 마저 고쳐요. 코드를 고치면 수량은 0잔부터 다시 시작해요. 실제로는 세 코드를 각각 다른 파일에 적어요."
   }
 ];
 
@@ -182,11 +182,9 @@ function render() {
   show(preview, drafts[0], selected >= 1 ? drafts[1] : "", script);
 }
 
-// 앞 단계는 교육생이 고친 코드를 그대로 써서, 지금 단계의 차이만 보이게 한다
+// 지금 단계까지의 완성 코드를 모두 쌓아서 보여 준다 (HTML → CSS → JavaScript)
 function renderGoal() {
-  const codes = [drafts[0], selected >= 1 ? drafts[1] : "", ""];
-  codes[selected] = stages[selected].toGoal(stages[selected].code);
-  show(goal, ...codes);
+  show(goal, ...stages.map((stage, i) => i <= selected ? stage.toGoal(stage.code) : ""));
 }
 
 function fillList(selector, pairs) {
